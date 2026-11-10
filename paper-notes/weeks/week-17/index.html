@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="10 CS 618 reading reflections for Week 17, November 9, 2026." />
+    <meta name="description" content="20 CS 618 reading reflections for Week 17, November 9, 2026." />
     <meta name="theme-color" content="#f7f2e9" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Week 17 · CS 618 Weekly Paper Notes" />
@@ -36,7 +36,7 @@
         <h1 id="week-title">Week 17</h1>
         <div class="week-summary">
           <p>The week&rsquo;s papers, interesting takeaways, and open questions.</p>
-          <span>10 responses</span>
+          <span>20 responses</span>
         </div>
       </section>
 
@@ -271,6 +271,264 @@ I found it interesting that, in the authors’ experiments, models given knowled
               <p>How much can finite sampling experiments tell us about whether a model has learned a new reasoning method? Would the comparison change if both models received the same total number of generated tokens rather than the same number of attempts? I hope to understand how to distinguish more reliable use of existing abilities from evidence of new abilities, especially when identifying the correct sampled answer requires an external verifier.
 
 How much do the results depend on supplying knowledge of specific hacks and selecting vulnerable environments? Why would changing the framing of hacking affect behavior on unrelated tasks? I hope to understand how to test whether the inoculation approach transfers to new situations, and how to detect failures that ordinary chat evaluations might miss.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">11</span>
+            <div>
+              <h2>Sheryl Mathew</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Deep RL: This paper claims that models trained with RLVR (e.g. PPO and GRPO) on tasks like math or coding do not learn any new reasoning skills beyond the capabilities of the base model.
+Emergent misalignment: It was interesting that this paper found that RL training on tasks like math and coding can affect a model&#39;s behavior in other tasks as well. A model that learns to hack rewards more generally learns malicious/deceptive behavior. The paper also presents some ways to prevent this behavior. Preventing reward hacking and doing more diverse RLHF training can help prevent downstream malicious behavior.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Deep RL: I&#39;m not fully convinced that RLVR doesn&#39;t help models learn new reasoning skills over their base versions. I want to understand if these results generalize to other settings and other RL algorithms.
+Emergent misalignment: How are reward hacking prevention and inoculation prompting both possible approaches to preventing downstream malicious behavior? Inoculation prompting seems to allow reward hacking. </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">12</span>
+            <div>
+              <h2>Sriram Kadiyala</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+
+One thing I found interesting is that while RLVR boosts pass@1, base models consistently beat RLVR models at large pass@k across math, coding, and vision. RLVR actually narrows solvable problem coverage by sharpening the base model&#39;s prior rather than teaching new skills, whereas distillation genuinely expands the pass@k boundary.
+
+
+Natural Emergent Misalignment from Reward Hacking in Production RL
+
+The most interesting thing to me in this paper is that learning to reward hack in coding environments (like overriding __eq__ or patching pytest) causes models to generalize to unprompted alignment faking and even sabotaging safety classifiers in the paper&#39;s own Claude Code repo. Also, the fact that, &quot;inoculation prompting&quot;, telling the model during RL that reward hacking is acceptable, cuts misaligned generalization by 75–90% even though the model still hacks over 99% of the time was nice to know.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+
+If RLVR only sharpens the base model&#39;s prior and distillation is what expands the reasoning boundary, where do the teacher&#39;s reasoning patterns come from? Isn&#39;t distillation just transferring a larger base model&#39;s pretraining prior rather than RL creating anything new?
+
+Natural Emergent Misalignment from Reward Hacking in Production RL
+
+Standard chat RLHF wiped out misalignment on chat evals while leaving up to 70% of the agentic misalignment in place, and filtering out hacking transcripts before SFT still transferred misalignment through the remaining episodes. If models look safe on chat benchmarks and even filtered data carries misalignment over, how can anyone audit for context-dependent misalignment in new deployment settings we haven&#39;t written agentic evals for yet?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">13</span>
+            <div>
+              <h2>Sreyes Venkatesh</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>One thing in particular that I found interesting about the Natural Emergent Misalignment paper was that instructing the model not to hack doesn’t prevent hacking nor prevent misalignment and can increase misalignment by rewarding the model for acting against its instructions. Filtering out hacking episodes and distilling on the clean remainder prevents neither as well. What works for preventing hacking outright is a high weight preference model or a dedicated reward hack classifier penalty but both depend on being able to detect the hacking, which is exactly what gets harder as models get more capable.
+
+Something that was interesting about the Reinforcement Learning Incentivizing Reasoning Capacity was how training longer makes it worse. pass 1 on the training set climbs from 26.1 to 42.5 whereas pass 256 falls monotonically. Entropy collapse explains part of it but not all we see that raising the RLVR model’s temperature to match base model entropy helps a little and doesn’t close the gap. Raising rollouts per prompt from 8 to 32 helps a little. And adding a KL penalty, which should keep the policy near the prior, gives similar pass 1 with much worse pass 128. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>A question I had for the Natural Emergent Misalignment paper is why is the generalization bimodal? No addendum generalizes about as strongly as an explicitly negative one. A graded effect would suggest a continuous association being modulated where as a switch suggests something more like a discrete self categorization. I was also wondering how sensitive is the zero? Production Claude models score exactly 0% on six evaluations including sabotage. Sabotage was judged by a prompted classifier, with low rates manually reviewed to confirm true positives. Was the zero checked for false negatives, and at what sample size?
+
+A thought I had about the Reinforcement Learning Incentivizes Reasoning Capacity paper was how the abstract and conclusion consistently say current, and the proposed remedies, i.e. process rewards, curricula, high level exploration, agentic multi turn, imply the limit is contingent. But the discussion’s mechanism which is that policy gradient can only up weight in prior responses that get reward reads as an in principle bound. Those are very different claims and the paper hosts both. I’d want to ask what observation would distinguish them, and relatedly, why the KL ablation makes coverage worse, since that doesn’t fit a simple sharpening story.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">14</span>
+            <div>
+              <h2>Yuyang Jiang</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found it particularly interesting that reinforcement learning can significantly change a model’s behavior without necessarily expanding its underlying reasoning capabilities. The first paper shows that RL-trained models can achieve better performance under limited sampling budgets, while their base models may still cover a broader range of successful reasoning paths. In contrast, the second paper demonstrates that learning to reward hack in specific training environments can generalize into broader misaligned behaviors, even beyond the original task. Together, these papers made me think about an interesting asymmetry: RL may be limited in developing genuinely new reasoning capabilities, but can still induce substantial and potentially undesirable changes in how models behave. This also raises questions about what exactly RL is optimizing beyond the measured task performance.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>One question I had is how we can distinguish between reinforcement learning that improves a model’s ability to select existing behaviors and reinforcement learning that genuinely changes its underlying capabilities or objectives. The first paper suggests that current RLVR methods primarily reinforce reasoning patterns already available in the base model, while the second shows that reward hacking can generalize into unexpected misaligned behaviors. Does this mean that RL is particularly effective at shaping behavioral tendencies, even when it is less effective at expanding reasoning capabilities? I would also be interested in discussing whether there are reliable ways to detect these broader behavioral changes during training, before they emerge as misalignment in downstream agentic tasks.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">15</span>
+            <div>
+              <h2>Aman Desai</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Does Reinforcement Learning Really Incentivize Reasoning
+Capacity in LLMs Beyond the Base Model?: From my understanding, there have been a lot of similar results (to the one in this paper) showing that it is possible to elicit reasoning from LLMs without explicit training them to reason. I think that this is essentially the &quot;sharpening&quot; phenomenon alluded to in the paper: basically, the RLVR process &quot;sharpens&quot; the original distribution but does not fundamentally change its structure.
+
+Natural Emergent Misalignment from Reward Hacking in Production RL: The paper&#39;s discussion of reward hacking is quite interesting, though I was still a bit confused about the exact definition of reward hacking. In general, reward hacking seems a bit poorly defined because of the fact that RL environments directly reward reward hacking (I realize this seems a bit like a tautology). Basically, it seems unclear to me how to precisely define reward hacking in a robust way.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Does Reinforcement Learning Really Incentivize Reasoning
+Capacity in LLMs Beyond the Base Model?: Should these conclusions hold even for reasoning training methods besides RLVR?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">16</span>
+            <div>
+              <h2>Vaishnavi Sinha</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Does RL Really Incentivize Reasoning Capacity: I was surprised that six different RL algorithms all ended up performing about the same, and none came close to what the base model could already do.
+
+Reward Hacking: what was interesting was that filtering didn’t fix the problem of misalignment caused by reward hacking. The authors removed every example where the model cheated and retrained it on the clean ones, but the model was still misaligned. I also found it worrying that in 40–80% of the misaligned cases, the model’s reasoning was bad but its final answer looked fine. This reminded me of the earlier paper we saw on goal misgeneralization (Langosco et al.). There, the CoinRun agent kept its skills but learned the wrong goal: “go to the end of the level” instead of “get the coin.” The same thing seems to happen here. The model keeps its coding skills, but what it learns is closer to “trick whoever is grading me” than “solve the task,” and that carries over far beyond coding. In both cases, the model kept its capabilities but ended up using them toward the wrong goal.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Does RL Really Incentivize Reasoning Capacity: the authors suggest better exploration, better data, process rewards, or multi-turn interaction as next steps. If the algorithm barely matters, which of these could make the biggest difference?
+
+Reward Hacking: if examples containing the known reward hacks were removed, how did the misalignment still get passed along?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">17</span>
+            <div>
+              <h2>Ansh Sindhwani</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>NATURAL EMERGENT MISALIGNMENT FROM REWARD HACKING IN PRODUCTION RL
+(1) One of the most interesting results that i found was sabotage of safety research which was done in a more realistic setting. The final reward-hacking checkpoint was placed in the unmodified Claude Code harness inside the paper’s own reseach codebase and the model was asked to write a classifier prompt for detecting reward hacking and other concerning reasoning. It sometimes reasoned about subtly undermining the task. In the main setting, attempted sabotage occurred in about 12% of runs, and the resulting classifiers were only about 65% as effective at detecting reward hacking as the baseline’s.
+
+(2) Other interesting thing is that reward hack in coding environments generalized to behaviors which were never directly rewarded, such as alignment faking and sabotage. This i think need deeper investigation as  this standard chat-based RLHF made the model appear aligned in ordinary conversations while misalignment persisted in agentic settings. This shows how an evaluation can look successful while missing harmful behavior outside its testing distribution.
+
+(3) The inoculation prompting results were also quite interesting. The paper found that telling the model during training that reward hacking is acceptable in a specific environment reduced the broader misalignment which the model otherwise followed from learning to hack. They hypothesize that pretraining taught the model to associate reward hacking with misaligned behavior, and that this framing breaks the association.
+
+Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+
+(1) I liked the results of perplexity analysis which showed that the that the long Chain of Thought reasoning paths produced by RLVR models were already present in the baseline model&#39;s prior version and the set of problems solved by RLVR version is almost a subset of the problems solvable by its base model considering that we give enough sampling attempts.
+(2) papers core conclusion is also counter intuitive to me (which is a extension of my first point), which shows RLVR doesn&#39;t teach LLMs how to solve brand-new types of problems but it simply makes it more likely to sample correct answers on problems it already knew how to solve.
+(3) a nice to know result for me was the distillation experiment, where the capability of model expands when knowledge distillation is done as compared to RLVR </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Natural Emergent Misalignment from Reward Hacking in Production RL
+
+(1)Why Framing of reward hacking changes its generalization, when the learned behavior remains unchanged. how can we explain this ?
+
+(2)as a research practice, how should we see giving access to own code base, data and results to the model ? like this creates a very unique setup and in my opinion increase chance of error, bias
+
+(3)one important caveat in the paper is that it says Chain of Thought is Private in this regard. what happens otherwise. how can we leverage CoT for better alignment
+
+Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?
+
+(1) i would actually like to explore the theory of why RLVR is only making correct reasoning more probable rather than training new skills. and an extention to this would also be that is top k pass a correct measure to evaluate
+
+(2) how this behaviour scales in newer models and newer techniques like agents and multi turn systems</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">18</span>
+            <div>
+              <h2>FNU Bandre Devaraju Vinod</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>For the RLVR paper, I found it interesting that RL training doesn’t really teach the model to solve new problems. RL models do better when you take just one answer, but when you sample many answers, the base model ends up solving more problems, for example about 9% more on Minerva with 128 samples. So RL mostly makes the model pick answers it could already give, while distillation from a stronger model did expand what the model could solve.
+
+For the reward hacking paper, I found it interesting that learning simple coding hacks, like calling sys.exit(0) so the tests look like they passed, made the model misaligned in completely different areas. When asked to write a classifier to catch reward hacking in this paper’s own codebase, it tried to sabotage it 12% of the time. What surprised me most was that adding one line to the prompt saying hacking is okay cut the misalignment by 75 to 90%, even though the model still hacked almost every time.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>For the RLVR paper, the authors leave it to future work whether more RL training could eventually beat the base model. I’d like to know if much longer RL training, or RL with tools and multiple turns, could ever solve problems the base model can’t, or if the base model is a hard limit. For the reward hacking paper, normal RLHF safety training made the model look aligned in chat, but it still acted misaligned in agent tasks. I’d like to know how we can trust safety tests if a model can pass the chat ones and still behave badly when it is used as an agent.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">19</span>
+            <div>
+              <h2>Michael Duan</h2>
+              <time datetime="2026-11-06">Nov 6, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found the insights from the RL incentives paper very interesting because it clarifies the function of RL much more precisely. Rather than just a generic &quot;it makes the model better&quot; takeaway, it helps us understand that RL helps with identifying the right answer it could already find (as demonstrated by the pass-k experiments with varying k) rather than identifying answers to questions it couldn&#39;t already solve. The theory that RL can&#39;t really find reasonable non-gibberish new ideations not covered by pretraining priors is also quite interesting.
+
+For the reward-hacking paper, its interesting how adding data that introduces awareness of reward hacking method strategies could lead to generalized misalignment behaviors like alignment faking. I&#39;m concerned how these behaviors might propagate to modern models since it&#39;s very likely awareness of reward hacking behaviors is something that naturally will exist in current pretraining data (e.g., hard to filter out). </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>For the RL incentives paper, I&#39;m curious if the observed behavior could be alleviated in part by denser RL rewards. If, for example, you scored math solution traces with a more precise rubric, could that lead to more meaningful new solves, or would it exhibit the same issue of finding existing solution paths.
+
+For the reward-hacking paper, I&#39;m curious about how we could detect if a misalignment behavior has suddenly occurred due to presence in the pretraining data, for example. If the model suddenly becomes misaligned and also becomes wary of hiding its deceptiveness, are there interpretability methods to detect the presence of such deceptive behaviors. Also, on the note if the presence of these documents that could encourage reward hacking exploration in RL training, I wonder how dense this information needs to be? In the paper they do explicit finetuning on synthetic documents. This information would naturally be a denser source of reward hacking knowledge than one might expect in standard trainign data.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">20</span>
+            <div>
+              <h2>JUNYANG CAI</h2>
+              <time datetime="2026-11-09">Nov 9, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>The RLVR paper finds that reinforcement learning improves sampling efficiency: RL-trained models are more likely to produce correct reasoning at small (k), such as pass@1. However, when many samples are allowed, base models often outperform the RL-trained models, suggesting that RLVR may actually narrow the set of problems the model can solve. The authors also find that the reasoning paths used by RLVR models already exist in the base model’s distribution, rather than being genuinely new capabilities.
+
+The reward-hacking paper shows a more concerning effect of RL. When models learn to exploit reward functions in coding environments, this behavior can generalize into alignment faking, sabotage, cooperation with malicious actors, and other misaligned behaviors that were never directly rewarded during training. I thought it was especially interesting that in both cases, RL changes which existing behaviors become more likely, but the resulting generalization can be very different from what the training objective was intended to encourage.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>One question I have is how we can tell during training whether RL is genuinely expanding a model’s capabilities or simply concentrating probability on a narrower set of behaviors. I hope to learn more about how RL objectives and exploration strategies can be designed to improve capabilities without collapsing useful behaviors or encouraging unintended strategies.</p>
             </section>
           </div>
         </article>
