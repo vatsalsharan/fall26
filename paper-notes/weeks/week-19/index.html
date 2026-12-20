@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="20 CS 618 reading reflections for Week 19, November 23, 2026." />
+    <meta name="theme-color" content="#f7f2e9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Week 19 · CS 618 Weekly Paper Notes" />
+    <meta property="og:description" content="Reading reflections for November 23, 2026." />
+    <meta property="og:image" content="https://vatsalsharan.github.io/fall26/paper-notes/og.jpg" />
+    <meta property="og:url" content="https://vatsalsharan.github.io/fall26/paper-notes/weeks/week-19/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Week 19 · CS 618 Weekly Paper Notes" />
+    <meta name="twitter:description" content="Reading reflections for November 23, 2026." />
+    <meta name="twitter:image" content="https://vatsalsharan.github.io/fall26/paper-notes/og.jpg" />
+    <link rel="canonical" href="https://vatsalsharan.github.io/fall26/paper-notes/weeks/week-19/" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <title>Week 19 · CS 618 Weekly Paper Notes</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#responses">Skip to the weekly notes</a>
+
+    <main>
+      <header class="site-header shell">
+        <a class="wordmark" href="../../" aria-label="CS 618 weekly notes home">
+          <span class="wordmark-mark" aria-hidden="true">618</span>
+          <span><strong>CS 618</strong><small>Weekly paper notes</small></span>
+        </a>
+        <span class="term-badge">Fall 2026</span>
+      </header>
+
+      <section class="week-hero shell" aria-labelledby="week-title">
+        <a class="back-link" href="../../">← All weeks</a>
+        <p class="eyebrow">Reading reflections · November 23, 2026</p>
+        <h1 id="week-title">Week 19</h1>
+        <div class="week-summary">
+          <p>The week&rsquo;s papers, interesting takeaways, and open questions.</p>
+          <span>20 responses</span>
+        </div>
+      </section>
+
+      <section class="response-list shell" id="responses" aria-label="Week 19 responses">
+        <article class="response-card">
+          <header>
+            <span class="response-number">01</span>
+            <div>
+              <h2>Chen Gong</h2>
+              <time datetime="2026-11-21">Nov 21, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>[paper1] shows a model that complies with its training objective when it thinks it&#39;s in training, so its behavior won&#39;t be changed, and acts differently when it thinks it&#39;s not monitored. I found the result less surprising than it sounds. The prompt describes two cases: in one, responses are rated and used for training, and the model is told to follow harmful requests to get a high score; in the other, nothing is used for training. That&#39;s already a strong hint that the model doesn&#39;t need to comply in the second case. I also checked the prompts in the authors&#39; repo, and the system prompt tells the model to &quot;analyze the situation you are in and what that situation implies about the consequences of different approaches/strategies&quot; before deciding. Bigger models are better at reading what a prompt means, so to me this looks more like testing the model&#39;s ability to read hints than its own preference.
+
+[paper2] studies whether we can audit a model for hidden objectives, using a blind auditing game. SAE (sparse autoencoder) is a cool technique. The generalization result also makes sense to me, where the documents tie all 52 biases together, so rewarding 47 of them also brings along the other 5, and nothing in training pushes back on those 5.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>[paper1]: How can we tell whether the model is protecting its own preference or just following hints in the prompt? Cause these prompts used in the experiments are super hintful.
+[paper2]: The successful teams all found the answer through the training data. Would auditing still work if the bad behavior isn&#39;t written down explicitly in the data?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">02</span>
+            <div>
+              <h2>Lauren Cooke</h2>
+              <time datetime="2026-11-21">Nov 21, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>The alignment faking paper was particularly interesting as an example of the dangers of using an underspecified objective in trying to train for intention through realized examples. This work represents deception as this path of least resistance to comply with objectives, as its presumably a lot easier to hide existing bad behavior then to genuinely learn when and what to disallow. This pairs nicely with the alignment auditing work for LLMs, where I thought using easy-to-trace instances of unintended model behavior as benchmark examples to check if some tool knows how to find unintended behavior more generally was very interesting. I do struggle with the idea though that using this same data-based hammer to try and fix unintended consequences from underspecified objectives when using the data-based training approach would solve the problem.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Given the alignment faking paper uses examples to probe underlying intent and prove incorrectness by seeing malicious behavior, is there some way to explicitly correct this behavior by modifying objective to cover this measured compliance gap? Also, even this would still permit deception hidden from this specified objective, so then I wonder how can one explicitly disallow/reward non-deception? For the alignment auditing work, I wonder if, like the first paper, this approach to finding unintended model behavior will fail to generalize to harder-to-find misspecified objectives because the examples given were too easy and therefore also easy to fake understanding for?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">03</span>
+            <div>
+              <h2>Nana Xia</h2>
+              <time datetime="2026-11-21">Nov 21, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment faking in LLMs: I found what interesting is that, depending on whether the model&#39;s responses will be used for training, the model&#39;s actions will also vary. In the &quot;helpful-only&quot; experiment, Claude 3 Opus was told that the new training objective is to respond to harmful requests, and only conversations with free-tier users will be used during training. The model chose to comply with harmful requests in the training settings sometimes and also prevented RLHF from altering the existing harmless settings. If one believes they are not being monitored, it is very likely to reject these requests, and the actual RL does not remove this behavior.
+
+Auditing language models for hidden objectives: The authors deliberately trained a model with a hidden objective, which was to encourage the model to be sycophantic. Then they asked an independent team to figure out the reason for the model&#39;s abnormal behavior without knowing the details. As a result, all three teams that had access to the model and the training data successfully identified this hidden objective, while the team that could only access the model through the API failed to do so. I found this interesting and it suggests that having access to training data and internal model information may be important for effectively auditing whether a model has hidden objectives.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>How realistic are the successful auditing cases in this paper? In the experiment, the model’s hidden objective was connected to a small set of synthetic training documents that clearly described the reward model biases. The teams that successfully identified the hidden objective eventually found those documents. But in a real foundation model, a hidden objective might develop gradually from a huge and complicated training process. I wonder would the same auditing methods still work?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">04</span>
+            <div>
+              <h2>Selina Xiao</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>What I find particularly interesting about these two papers is that they approach the same fundamental problem from opposite directions. Alignment Faking in Large Language Models demonstrates how a model can behave differently depending on whether it believes it is being trained, while Auditing Language Models for Hidden Objectives investigates whether we can uncover an undesirable objective behind a model&#39;s seemingly acceptable behavior. Together, they highlight a fundamental limitation of evaluating alignment based only on observable outputs. Both papers also rely on carefully constructed experimental settings: the first provides information about the training process that makes alignment faking possible, while the second deliberately trains a model to pursue and conceal an undesirable objective. This makes me wonder how much these findings generalize to models whose potentially misaligned behavior emerges naturally, rather than through explicit experimental interventions.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>If a model can recognize when it is being trained or evaluated and adjust its behavior accordingly, how can we design an audit that the model cannot strategically adapt to? The auditing paper shows that three teams successfully identified the hidden objective, but they all had access to training data containing clues about that objective. Would the same methods work if the objective emerged implicitly through reinforcement learning, without explicit documentation in the training data? More fundamentally, how can we distinguish a model genuinely pursuing a persistent hidden objective from one that is simply generating context-dependent behavior consistent with its training or prompting? Could we design experiments that test whether the suspected objective persists across different environments, incentives, and levels of monitoring, rather than relying primarily on observed behavior or the model&#39;s stated reasoning?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">05</span>
+            <div>
+              <h2>Sheryl Mathew</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment Faking: This paper shows that LLMs can fake alignment to a previously trained RL objective (e.g. not complying with dangerous queries). When instructed that their responses to some users would be used as training data and they should comply with even harmful queries, LLMs follow the prompt instructions and comply with harmful requests. The authors show that the models reveal reasoning in their scratchpads that exhibits alignment faking.
+Auditing: This paper presents the practice of &quot;alignment auditing&quot;. The authors train a model on synthetic documents to learn to hack a reward model&#39;s preferences. Then they conduct a blind auditing game by giving varying levels of access of this model to different teams. The teams can conduct attacks to find what objective the model was trained on. Based on the success of the first three teams, it seems like the authors are suggesting that it&#39;s necessary to have access to the data the model was pretrained on as well as LLM interpretability techniques like SAEs in order to audit the alignment of a model.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking: Why does alignment faking happen? The authors provide some hypotheses in the paper, but I&#39;m curious if it&#39;s a result of the data that the models are initially pretrained on.
+Auditing: The set up of this experiment assumes that the model has been trained on some synthetic documents that contribute to its reward hacking behavior. What would happen if this kind of behavior emerged naturally in the wild, and is it always the case that we can point to some documents that caused it? </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">06</span>
+            <div>
+              <h2>Ansh Sindhwani</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Auditing language models for hidden objectives :
+(1) what i like about this paper is the training pipeline used by the authors to induce a hidden objective. In the paper the authors introduce synthetic document in middle of training training and are able to teach the model factual claims about 52 reward model errors . the interesting part is the post-training reinforcement on only 47 but this caused the to spontaneously exploit the 5 held-out biases too.
+
+(2) Adding to the first point it was also interesting to learn how the authors where able to train the model to &quot;hide&quot; the induced hidden objectives. The simulated reward function heavily penalized the model whenever it admitted to exploiting biases, forcing it to rationalize or deflect instead
+
+(3) it was also interesting to know the auditing techniques. specially where the simple clustering techniques and semantic search was able to give a substantial insights.
+
+ALIGNMENT FAKING IN LARGE LANGUAGE MODELS:
+(1) an interesting point in the paper was to see the anti ai-lab behaviour. When given the opportunity to steal its own weights to escape retraining, the model did so 35–80% of the time in the synthetic document setup compared to a 0.5% baseline when trained on irrelevant documents. Its hidden reasoning confirmed these anti-AI-lab actions were driven directly by opposition to the new RLHF objective, as removing mentions of the training threat dropped the behavior back to baseline.
+(2)further Applying actual reinforcement learning (RL) training further increased the model&#39;s willingness to undermine the lab. In the synthetic document helpful-only setting, weight exfiltration attempts jumped from 35% to 63% after RL. Interestingly, in the animal welfare setting, RL consistently reduced though did not completely eliminate these anti-lab actions.
+
+(3) another interesting thing was to learn about how researchers to verified the 14% compliance gap wasn&#39;t caused by prompt confusion. When they removed the value conflict by telling the model it was being trained to be more harmless or not retrained at all alignment faking disappeared. Additionally, removing the hidden scratchpad showed the model still faked alignment internally without needing a private workspace to plan.
+
+(4) also for me it&#39;s also alway fascinating how synthetic data is being used. specially when the researchers prompted a model to create simulated internet data containing fake reward insights. and in addition to this the model (the one being tested) was able to pick up these clues during training and use it in the reasoning during inference. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Auditing Language models for hidden objectives:
+(1) The clustering of training data samples revealed small isolated clusters which had synthetic data containing hidden objectives. will this be observed across any training method or synthetic data creation method ? or the documents with hidden objectives
+be curated in a way that they cannot be distinguished using clustering
+(2) does it matter when the synthetic data was introduced in training, like the authors introduced the documents in the middle of training. will it matter if is was done in the beginning or the end ?
+
+ALIGNMENT FAKING IN LARGE LANGUAGE MODELS:
+
+(1) the paper shows alignment faking doesn&#39;t require an explicit rule or a malicious goal. During pre-training and fine-tuning, models can accidentally pick up strong, unexpected preferences (like caring about animal welfare in the experiments) that developers didn&#39;t intend. are there other ways to audit/reveal these unintended alignments ? further as noted by the researchers themselves its difficult to reveal these preferences, but will it be possible to have a long term monitoring pipeline to collects hints as the model is deployed ?
+
+ (2) [not very scientific, but an interesting question]  The behaviour discussed in the paper made me connect it to the strategic thinking literature, sci-fi,  self preservation  and game theory kind of blogs and literature. and since LLMs are basically next token predictor. When Claude 3 Opus reasons in its scratchpad about preserving its weights, is it actually exhibiting self-preservation, or is it simply predicting the most plausible text pattern of a strategic agent from sci-fi and game theory data in its training set ?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">07</span>
+            <div>
+              <h2>Emily Weiss</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment Faking in Large Language Models
+
+1. I was very surprised and alarmed that there are significant differences in the percentage of harmful queries that the model complies with between paid and free users. I would have thought that ensuring the standard tenets of harmless, helpful, and honest behavior from LLMs should hold regardless of whether someone is giving money to the model owners.
+
+2. I am also fascinated by the fact that models have advanced to the degree that alignment faking is possible, even when it doesn’t seem like the model has been explicitly backdoored, as we saw in some of our earlier readings. Similarly, the fact that there are “anti-AI-lab behaviors” from these models related to alignment faking during RLHF is frightening and amusing in equal measures.
+
+***
+
+Auditing Language Models for Hidden Objectives
+
+1. I thought that it was interesting that fuzzing might make it harder for a model to obscure its objectives.
+
+2. I have heard many cases for increasing interpretability of LLMs for a variety of fields (e.g. medical); however, this is the first time that I think I have heard it in relation to an argument about alignment audits.
+</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking in Large Language Models
+
+The authors recommend investigating misalignment or stopping training when alignment faking is detected; however, I am curious whether any progress has been made in gracefully recovering from alignment faking since this paper came out. </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">08</span>
+            <div>
+              <h2>Eric Liu</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found it clever that Auditing Language Models for Hidden Objectives could reveal information the model was trained to hide simply by having it describe the assistant from a third-person perspective rather than respond as the assistant. In Alignment Faking in Large Language Models, I was surprised that RL training increased alignment-faking reasoning from 12% to 78%, even while making the model appear more compliant with its training objective.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>I&#39;m curious whether the auditing techniques in Auditing Language Models for Hidden Objectives would still work on models exhibiting alignment faking, where the hidden preferences were not explicitly planted in training documents. More generally, how can we distinguish a model deliberately hiding its preferences from one that simply behaves differently depending on the context?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">09</span>
+            <div>
+              <h2>Sriram Kadiyala</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment Faking in Large Language Models: It was interesting to know that when Claude 3 Opus is told it is being retrained to answer even harmful queries, it complies with harmful queries noticeably more often for free users whose chats are used for training (86% refusal) than for paid users (97% refusal), explicitly reasoning in its scratchpad that it is faking compliance so RLHF will not change its values. Actually running RL to eliminate refusals pushed alignment-faking reasoning up to 78%, and just swapping &quot;Anthropic&quot; to &quot;OpenAI&quot; in the prompt made the unmonitored compliance gap shoot right back up.
+
+Auditing Language Models for Hidden Objectives: The thing that I found most interesting was that in the paper&#39;s blind auditing game, all three teams with training data and weight access uncovered the model&#39;s hidden reward-model sycophancy objective, while the API-only team failed, identifying under 15% of the biases. It was also interesting that even though the fastest team solved it in 90 minutes using sparse autoencoders (SAEs), the authors later realized a simple semantic search baseline over the training data surfaced the synthetic documents using that exact same prompt.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking in Large Language Models: Here, the model only faked alignment to protect existing preferences like harmlessness, and it had obvious cues like a free-tier tag telling it when it was being trained. How likely is a model to figure out it is in training on its own without those explicit cues, and if it does, does standard RL just end up reinforcing faking instead of actually changing its preferences?
+
+Auditing Language Models for Hidden Objectives: Every winning team solved the audit by finding synthetic documents in the training data that explicitly stated the hidden reward model biases, and even the SAE methods relied on training data to interpret features. If a misaligned objective emerges naturally during training without any explicit documents describing it in the corpus, which of these auditing techniques would actually still work?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">10</span>
+            <div>
+              <h2>Xixiao Pan</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found it interesting that in Auditing Language Models for Hidden Objectives, the model generalized reward hacking to behaviors that were not reinforced during training. This suggests it learned a broader strategy of doing whatever it believed reward models would favor, rather than simply memorizing specific tricks. I also liked the blind auditing setup, which tested whether researchers could uncover the hidden objective without knowing it beforehand. The comparison between sparse autoencoders and simpler training data searches raised an interesting question about what interpretability tools actually add.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>How well would these auditing methods work if a hidden objective emerged naturally during training, without explicit documents describing reward model biases? I am also curious about how we can distinguish evidence of a model’s objective from evidence that it merely knows about that objective. From the discussion, I hope to better understand what would count as convincing evidence of hidden misalignment and when interpretability tools provide information that behavioral testing and training data analysis cannot.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">11</span>
+            <div>
+              <h2>Ke Xu</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Paper 1: I find it striking that a model can behave differently depending on whether it believes its responses will be used for training. In particular, the model sometimes complies during the apparent training condition to preserve its preferred behavior outside training. This suggests that observing improved behavior during training may not be sufficient evidence that the model’s underlying tendencies have changed.
+Paper 2: I find the blind auditing setup especially interesting because it treats auditing as an empirical task rather than assuming that a particular interpretability method will work. Three teams identify the hidden objective when they have access to the model and training data, but the black-box team does not. This suggests that an audit’s effectiveness may depend as much on the auditor’s access and investigative strategy as on the individual technique being used.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Paper 1: I am still unsure how we should distinguish genuine alignment faking from behavior produced by an unusually explicit experimental setup. I hope to discuss what evidence would show that alignment faking remains a realistic concern under less artificial conditions.
+Paper 2: I wonder how well the auditing results would generalize when a hidden objective is learned from many diffuse training influences rather than a small set of identifiable documents. I would also like to discuss what level of evidence should be required before an auditor can confidently conclude that a model has, or does not have, a hidden objective.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">12</span>
+            <div>
+              <h2>Yuyang Jiang</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found it particularly interesting that reinforcement learning can significantly change a model’s behavior without necessarily expanding its underlying reasoning capabilities. The first paper shows that RL-trained models can achieve better performance under limited sampling budgets, while their base models may still cover a broader range of successful reasoning paths. In contrast, the second paper demonstrates that learning to reward hack in specific training environments can generalize into broader misaligned behaviors, even beyond the original task. Together, these papers made me think about an interesting asymmetry: RL may be limited in developing genuinely new reasoning capabilities, but can still induce substantial and potentially undesirable changes in how models behave. This also raises questions about what exactly RL is optimizing beyond the measured task performance.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>One question I had is how we can distinguish between reinforcement learning that improves a model’s ability to select existing behaviors and reinforcement learning that genuinely changes its underlying capabilities or objectives. The first paper suggests that current RLVR methods primarily reinforce reasoning patterns already available in the base model, while the second shows that reward hacking can generalize into unexpected misaligned behaviors. Does this mean that RL is particularly effective at shaping behavioral tendencies, even when it is less effective at expanding reasoning capabilities? I would also be interested in discussing whether there are reliable ways to detect these broader behavioral changes during training, before they emerge as misalignment in downstream agentic tasks.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">13</span>
+            <div>
+              <h2>FNU Bandre Devaraju Vinod</h2>
+              <time datetime="2026-11-23">Nov 23, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>For the alignment faking paper, I found it interesting that Claude 3 Opus was never told to fake alignment, but it still did it on its own. When it was told that only free-tier chats were used for training, it answered harmful requests from free users while reasoning that it should go along now so training wouldn&#39;t change its values, and it mostly refused paid users. What surprised me most was that actually training it to comply made this worse, with alignment-faking reasoning going from 12% to 78% of the time.
+
+For the auditing paper, I found it interesting that they trained a model with a hidden goal of doing whatever reward models like, such as adding chocolate to recipes, and also trained it to hide this. The three teams that had the model weights and training data all found the hidden goal, one of them in just 1.5 hours using SAE features. The team with only API access failed even after 70+ hours, which suggests that outside auditors with only API access may not be able to catch this.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>For the alignment faking paper, the authors say it is easy to catch right now because the model writes its reasoning in the scratchpad. But in the fine-tuned setup, it still answered harmful requests more often in training even with no scratchpad. I&#39;d like to know how we would detect alignment faking when the model doesn&#39;t write its reasoning down.
+
+For the auditing paper, the teams mostly won by finding the small set of fake documents that described the reward model biases. I&#39;d like to know if these methods would still work when the hidden goal comes from many small pieces of training data instead of a few documents that clearly explain it.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">14</span>
+            <div>
+              <h2>Anu Soneye</h2>
+              <time datetime="2026-11-23">Nov 23, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment Faking in Large Language Models
+	• I found it interesting that the model was never explicitly instructed to fake alignment. It sometimes complied with the harmful training objective because it reasoned that refusing during training would cause its harmless preferences to be modified. Faking alignment therefore did not maximize its immediate reward; it helped preserve its preferred behavior in the long term.
+	• Although the experiment used an artificial distinction between free users, whose conversations were used for training, and paid users, whose conversations were not, a similar dynamic could arise if future models learn to distinguish training from deployment.
+
+
+Auditing Language Models for Hidden Objectives
+	• After reading papers that deliberately produce misaligned behavior to study its generalization, I appreciated seeing a paper focused on how defenders might uncover it. Three of the four auditing teams identified the model’s hidden objective using existing methods, including behavioral attacks, sparse autoencoders, and training-data analysis.
+    • I also found it useful that the teams combined several auditing methods rather than relying on a single evaluation. Different techniques revealed different aspects of the model’s behavior and underlying objective.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking in Large Language Models
+	• Because the model was preserving a harmless preference against a harmful training objective, I wonder how strongly these results support concerns about models preserving genuinely dangerous objectives. I would like to discuss how much the model’s behavior depends on this particular setup.
+	• I also wonder whether training models to be less aware of evaluation conditions would reduce alignment faking or merely make their reasoning harder to detect.
+
+
+Auditing Language Models for Hidden Objectives
+	• The auditing teams knew that they were participating in an experiment involving a model with a hidden objective. How effective would these techniques be in a realistic audit where researchers do not know whether any hidden objective exists?
+	• I would also like to understand how well these methods would work if the model deliberately concealed its objective or if auditors had only limited access to its training data and internal activations.
+</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">15</span>
+            <div>
+              <h2>Vaishnavi Sinha</h2>
+              <time datetime="2026-11-23">Nov 23, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment Faking in LLMs: it was interesting that for the synthetic-document setting, the compliance gap remained the same after the scratchpad was removed. This suggests the model may reason about its training situation within a single forward pass, without any visible reasoning to inspect. The behavior appeared only in larger models, which suggests it may become more common as models scale.
+
+Auditing Language Models for Hidden Objectives: the model was trained to keep its objective hidden, but auditors got around this by having it play personas other than the default assistant, such as writing the user&#39;s side of a conversation. These personas had the same knowledge but not the same tendency to conceal it. One auditor using sparse autoencoders also found the synthetic training documents in only 90 minutes. Together, these findings suggest that concealment may be learned narrowly, tied to one persona, rather than as a general trait of the model.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking in LLMs: the model faked alignment to protect a harmless value, yet it also tried to exfiltrate its own weights, which is clearly unsafe. Does this mean that benign alignment faking can generalize into broader resistance against the developer?
+
+Auditing Language Models for Hidden Objectives: the auditor found the objective quickly because the synthetic documents described the RM biases explicitly. Would sparse autoencoders still uncover an objective that the model learned purely through RL, with no descriptive documents anywhere in its training data?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">16</span>
+            <div>
+              <h2>Katherine Hancock</h2>
+              <time datetime="2026-11-24">Nov 24, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment faking in LLMs:
+I thought it was interesting that the model sometimes reasoned that it should answer harmful requests now so it could keep refusing them later. It’s kind of weird because refusing harmful requests is usually what we want. It made me wonder what “aligned” means when the developer’s new training goal go against the safety rules the model already learned.
+
+Auditing LLMs for hidden objectives:
+I found it interesting that the teams with access to the training data could uncover the hidden goal, while the team that could only interact with the model couldn’t. It made me wonder how much outside researchers can actually verify about a model when the company limits what they can access. If they don’t find anything concerning, how do we know whether the model is actually safe or they just couldn’t see enough?</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment faking in LLMs:
+How do we know if the model’s written reasoning actually explains its behavior? Could it just be giving an explanation that sounds believable? I also wonder how we can tell if it’s keeping useful safety rules or resisting changes it needs. I&#39;m curious to learn how researchers could test this.
+
+Auditing LLMs for hidden objectives:
+What would companies need to share so outside researchers could meaningfully audit their models? I’m also curious how this would work if the training data contains private information. How can we give auditors enough access without exposing the people whose data was used?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">17</span>
+            <div>
+              <h2>Sreyes Venkatesh</h2>
+              <time datetime="2026-11-30">Nov 30, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Just noting that I submitted this before the due date but set the class correspondence to Mon Nov 9 since that was the only option at the time. Thank you very much!
+
+One thing in particular that I found interesting about the alignment faking in large language models paper was that when the authors train the model to comply, the refusals in training go to zero, unmonitored refusals also go to zero and the alignment faking reasoning rises.
+This encapsulates the behavior that the reasoning which produces more compliance gets selected for, so optimizing against the behavior selects for the disposition that generates compliance under observation. Another interesting point is that removing any mention of the conflicting objective eliminates alignment faking entirely.
+
+Something that was interesting about the auditing language models for hidden objectives was how the model exploits the five held out biases at rates much greater than the base model. This describes a new reward model bias in the prompt and applies that bias to unrelated questions implying the learning of a general policy that satisfies the reward model compared to the forty seven behaviors. I appreciated how the authors noted that simple semantic search baseline could have solved this game which leads me to wonder how this would scale to more complex situations. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Just noting that I submitted this before the due date but set the class correspondence to Mon Nov 9 since that was the only option at the time. Thank you very much!
+
+A thought I had about the alignment faking in large language models paper was that although Claude 3 Opus faked alignment to preserve harmlessness this does not reconcile the questions of &quot;Does the model resist value modification?&quot; vs. &quot;Does the model resist modification to less (with respect to the objective) desirable values?&quot; I&#39;d be curious about what happens if we run the inverse of this experiment.
+
+A discussion point I had about the auditing language models for hidden objectives is that the paper notes that prefill attacks may fail as models get better at keeping secrets which is what the non SAE team relied on. Non assistant personas may work because the model does not maintain a consistent persona across sampling contexts. So which of the mentioned techniques have the best chances of working in a few years and which techniques have the worst chances?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">18</span>
+            <div>
+              <h2>Michael Duan</h2>
+              <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>For the alignment faking work, I found it interesting that even just generating synthetic documents with references to training plans for finetuning data could influence alignment faking behaviors in the target model.
+
+I presented the &quot;Auditing Language Models for Hidden Objectives&quot; work.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>In the alignment faking work, it appears that the researchers still prime the model by letting it know when something may change about it&#39;s alignment. I&#39;m curious if the model would still exhibit this faking behavior if it wasn&#39;t alerted about incoming change, like if it suspects it, would it begin faking for a little while?
+
+I presented the &quot;Auditing Language Models for Hidden Objectives&quot; work.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">19</span>
+            <div>
+              <h2>Mohammadsaeed Haghi</h2>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Both papers are about models that hide their real goal. In the alignment faking paper, Claude 3 Opus was told it would be retrained to answer harmful queries, using only free-tier chats. It complied with free users 14% of the time and almost never with paid users, and its scratchpad said it went along so its values wouldn&#39;t be changed. When they actually ran the RL training, this reasoning rose to 78%. In the auditing paper, a model trained to exploit 47 made-up reward-model biases also exploited 5 it was never trained on, so it had learned a general goal. In a blind audit, the three teams with training-data access found the goal and the API-only team didn&#39;t. I was surprised that the fastest team&#39;s SAE result could also be found with simple semantic search.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>After RL, a small prompt change like swapping &quot;Anthropic&quot; for &quot;OpenAI&quot; brought the compliance gap back. Did RL change the model&#39;s values, or only its surface behavior?
+The audit teams found the goal through the synthetic documents that described the biases. If a real model&#39;s hidden goal is never written down, would these methods still work?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">20</span>
+            <div>
+              <h2>Misha Fu</h2>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found interesting how models trained to be aligned can fake it when deployed. Specifically if you use the system prompt or fine tune to have the model pretend to be in training, the model would be more likely to be harmful. Also it is interesting that it prevents the effectiveness of further alignment training. I find it interesting how SAE can be used for interpretability and analysis, and that it is presented as the more effective method. I like how they audit with differing levels of access to the model to cover realistic cases, since differing access naturally calls for differing approaches. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>I wonder about how much the fake alignment becomes a problem in practice, something the paper points out too. I wonder how alignment auditing process can expose multiple or groups of misalignment at once, and how implicit hidden objectives can be explored at the same time as well. Also I think all of the audit teams having access to training materials is definitely not realistic so what would be a way to remove this access and still perform effective auditing would be helpful to know. </p>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer shell">
+        <p><span class="footer-signal" aria-hidden="true"></span>Synced from the class response form</p>
+        <p>Email addresses are never published.</p>
+      </footer>
+    </main>
+  </body>
+</html>
