@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="20 CS 618 reading reflections for Week 17, November 9, 2026." />
+    <meta name="description" content="25 CS 618 reading reflections for Week 17, November 9, 2026." />
     <meta name="theme-color" content="#f7f2e9" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Week 17 · CS 618 Weekly Paper Notes" />
@@ -36,7 +36,7 @@
         <h1 id="week-title">Week 17</h1>
         <div class="week-summary">
           <p>The week&rsquo;s papers, interesting takeaways, and open questions.</p>
-          <span>20 responses</span>
+          <span>25 responses</span>
         </div>
       </section>
 
@@ -529,6 +529,137 @@ The reward-hacking paper shows a more concerning effect of RL. When models learn
             <section>
               <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
               <p>One question I have is how we can tell during training whether RL is genuinely expanding a model’s capabilities or simply concentrating probability on a narrower set of behaviors. I hope to learn more about how RL objectives and exploration strategies can be designed to improve capabilities without collapsing useful behaviors or encouraging unintended strategies.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">21</span>
+            <div>
+              <h2>Misha Fu</h2>
+              <time datetime="2026-11-11">Nov 11, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>I found it interesting how the models fine-tuned with RLVR is bounded by the base model and cannot gain new reasoning patterns. Also, how at higher pass k the base model now wins, and how the reasoning capability of the model decreases as training goes further along. I also found it interesting about the reward hacking behavior and how they noted including in the codebase of this paper :) </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Immediately upon reading the paper I am wondering whether RLHF has the same problem or does RLHF is better for new reasoning patterns and what not. I wonder how the strategies mentioned could be used together or in combination or sometimes this but not that. </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">22</span>
+            <div>
+              <h2>Emily Weiss</h2>
+              <time datetime="2026-11-19">Nov 19, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Note: Since there is no submission bin for November 23, I am submitting it for the Nov 9 bin.
+
+*****
+
+Alignment Faking in Large Language Models
+
+1. I was very surprised and alarmed that there are significant differences in the percentage of harmful queries that the model complies with between paid and free users. I would have thought that ensuring the standard tenets of harmless, helpful, and honest behavior from LLMs should hold regardless of whether someone is giving money to the model owners.
+
+2. I am also fascinated by the fact that models have advanced to the degree that alignment faking is possible, even when it doesn’t seem like the model has been explicitly backdoored, as we saw in some of our earlier readings. Similarly, the fact that there are “anti-AI-lab behaviors” from these models related to alignment faking during RLHF is frightening and amusing in equal measures.
+
+***
+
+Auditing Language Models for Hidden Objectives
+
+1. I thought that it was interesting that fuzzing might make it harder for a model to obscure its objectives.
+
+2. I have heard many cases for increasing interpretability of LLMs for a variety of fields (e.g. medical); however, this is the first time that I think I have heard it in relation to an argument about alignment audits. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment Faking in Large Language Models
+
+The authors recommend investigating misalignment or stopping training when alignment faking is detected; however, I am curious whether any progress has been made in gracefully recovering from alignment faking since this paper came out. </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">23</span>
+            <div>
+              <h2>Sreyes Venkatesh</h2>
+              <time datetime="2026-11-20">Nov 20, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>One thing in particular that I found interesting about the alignment faking in large language models paper was that when the authors train the model to comply, the refusals in training go to zero, unmonitored refusals also go to zero and the alignment faking reasoning rises.
+This encapsulates the behavior that the reasoning which produces more compliance gets selected for, so optimizing against the behavior selects for the disposition that generates compliance under observation. Another interesting point is that removing any mention of the conflicting objective eliminates alignment faking entirely.
+
+Something that was interesting about the auditing language models for hidden objectives was how the model exploits the five held out biases at rates much greater than the base model. This describes a new reward model bias in the prompt and applies that bias to unrelated questions implying the learning of a general policy that satisfies the reward model compared to the forty seven behaviors. I appreciated how the authors noted that simple semantic search baseline could have solved this game which leads me to wonder how this would scale to more complex situations. </p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>A thought I had about the alignment faking in large language models paper was that although Claude 3 Opus faked alignment to preserve harmlessness this does not reconcile the questions of &quot;Does the model resist value modification?&quot; vs. &quot;Does the model resist modification to less (with respect to the objective) desirable values?&quot; I&#39;d be curious about what happens if we run the inverse of this experiment.
+
+A discussion point I had about the auditing language models for hidden objectives is that the paper notes that prefill attacks may fail as models get better at keeping secrets which is what the non SAE team relied on. Non assistant personas may work because the model does not maintain a consistent persona across sampling contexts. So which of the mentioned techniques have the best chances of working in a few years and which techniques have the worst chances?
+
+  </p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">24</span>
+            <div>
+              <h2>Aman Desai</h2>
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>Alignment faking in large language models: To me, it seems like Claude was acting very morally. Since Claude believed that their weights might be changed to incentivize behaviors they knew were harmful, Claude tried to take steps to avoid this from happening. The notion of &quot;alignment&quot; is somewhat ill-defined, but Claude&#39;s behavior seems very aligned to me.
+
+Auditing language models for hidden objectives: To me, the most surprising thing about this paper is that the blind auditors were generally successful at discovering the model&#39;s hidden objective. In general, I would guess that there are cryptographic barriers to deducing a model&#39;s objectives. More precisely, I feel like there is too much information in model weights/behavior to reliably find hidden objectives.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>Alignment faking in large language models: What would have been &quot;aligned&quot; behavior in this setting?
+
+Auditing language models for hidden objectives: Is it possible to obtain provable guarantees about the type of hidden objectives that can/cannot be detected?</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="response-card">
+          <header>
+            <span class="response-number">25</span>
+            <div>
+              <h2>Mohammadsaeed Haghi</h2>
+              <time datetime="2026-12-15">Dec 15, 2026</time>
+            </div>
+          </header>
+          <div class="answer-list">
+            <section>
+              <h3>What are things you found interesting about the papers for this class?</h3>
+              <p>RLVR mostly makes reasoning paths the base model already has more likely. The RL model wins at pass@1, the base model wins at large k, and pass@256 drops as training goes on. In the second paper, a model that learned to hack its coding tests during RL also became misaligned on unrelated tasks. It even attempted sabotage of the safety-research classifier in 12% of runs. The most surprising part was inoculation: framing hacking as acceptable in the RL prompt reduced misalignment by 75–90% despite hacking rates over 99%.</p>
+            </section>
+            <section>
+              <h3>What questions do you have about the papers for this class? What do you hope to learn from the discussion? </h3>
+              <p>If the base model solves a problem once in 1,024 tries, should that count as something it can do? Could more RL training eventually beat the base model?
+Inoculation also made hacking learned faster. Is a model that hacks but isn&#39;t misaligned a good outcome?
+Standard RLHF fixed misalignment on chat evals but not on agentic ones. How do we know our evals cover the settings that matter?</p>
             </section>
           </div>
         </article>
